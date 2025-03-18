@@ -1,37 +1,43 @@
-# index.js Anwendungsdokumentation
+# Jokes HTTP Server Dokumentation
 
-Dieses Dokument erklärt, wie Sie die `index.js`-Datei verwenden. Die Datei implementiert einen einfachen HTTP-Server, der auf GET-Anfragen auf `/api/jokes` reagiert, indem er einen zufälligen Witz aus der `jokes`-Liste auswählt und als JSON-Objekt zurückgibt.
+Dieser Server bietet Zugriff auf eine API mit der URL '/api/jokes', die auf der Konsole erzählte Witze ausgibt. Die Jokes sind auf Deutsch und sie richten sich an IT-Leute. Wenn Sie diese API aufrufen, gibt sie einen zufälligen Witz aus der internen Datenbank zurück.
 
-## Anforderungen
+## Installation und Ausführung
 
-Um die `index.js`-Datei ausführen zu können, benötigen Sie Node.js. Bitte installieren Sie Node.js, falls noch nicht geschehen, auf Ihrem Rechner.
-
-## Ausführung
-
-Um den Server zu starten, führen Sie den folgenden Befehl in Ihrem Terminal aus:
+Stellen Sie sicher, dass Sie [Node.js](https://nodejs.org/en/download/) auf Ihrem Computer installiert haben. Dann können Sie die Datei `index.js` mit dem folgenden Kommando starten:
 
 ```bash
-node ./index.js
+node index.js
 ```
 
-Der Server beginnt zu laufen und lauscht auf Port 3000. Sie sollten eine Meldung sehen, die besagt: "Server läuft auf http://localhost:3000".
+Jetzt läuft der Server auf `http://localhost:3000`.
 
-## Anwendung
+## API
 
-Um einen Witz zu erhalten, senden Sie eine GET-Anfrage an die `/api/jokes`-Endpunkt. 
+Die API stellt eine einzige route zur Verfügung:
 
-Mit Curl könnten Sie dies beispielsweise folgendermaßen machen:
+### `GET /api/jokes`
 
-```bash
-curl http://localhost:3000/api/jokes
+Diese Route gibt einen zufälligen Witz im JSON-Format zurück.
+
+#### Anforderung
+
 ```
-
-Die Serverantwort wird ein JSON-Objekt sein, das etwa so aussieht:
+GET /api/jokes HTTP/1.1
+Host: localhost:3000
+```
+#### Antwort
 
 ```json
 {
- "joke": "Warum haben Elefanten keine Computer? Weil sie Angst vor der Maus haben!"
+ "joke": "Warum sind Programmierer so schlecht im Tennis? Weil sie immer \"null\" zurückgeben!"
 }
 ```
 
-Für alle anderen Anforderungen oder URLs sendet der Server eine HTTP 404 'Not Found'-Antwort.
+## Fehlertoleranz
+
+Wenn Sie eine nicht existierende Route anfragen, gibt Ihnen der Server die HTTP Statusantwort `404 Not Found` und als Inhalt den Text 'Not Found'. 
+
+## Weitere Benutzerdefinierte Anpassungen 
+
+Man kann weitere Witze hinzufügen, indem man der `jokes` Array weitere Einträge hinzufügt. Änderungen sind erst wirksam, wenn der Server neu gestartet wurde.
